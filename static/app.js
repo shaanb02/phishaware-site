@@ -65,16 +65,27 @@ if ($("check-form")) {
 const STATS_URL = "https://script.google.com/macros/s/AKfycbzORg1vHzu2VO6s0h1PkxQKOV0384YwzrEG-TnhTVy46rT_xMjw0xvRhVmKZUEVxdg4Ug/exec";
 const SHOW_FROM = 1; // how many people must finish before the totals show
 
+// How much the average score changed, as a percentage of the starting score.
+// Example: 2 of 5 going up to 3 of 5 is 50% higher. Returns null when the starting
+// average is 0, because you can't divide by zero.
+function improvement(before, after) {
+  if (!(before > 0)) return null;
+  const percent = Math.round((after - before) / before * 100);
+  if (percent === 0) return ["0%", "change in average score after the training"];
+  return [`${Math.abs(percent)}%`, `${percent > 0 ? "higher" : "lower"} average score after the training`];
+}
+
 async function showTotals() {
   if (!STATS_URL || !$("totals")) return;
   try {
     const t = await (await fetch(STATS_URL)).json();
     if (!(t.count >= SHOW_FROM)) return;
     const fact = (big, text) => el("p", {}, el("b", {}, big), text);
+    const change = improvement(t.before, t.after);
     $("totals").replaceChildren(
-      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training on this website`),
-      fact(`${t.before} of 5`, "average score before"),
-      fact(`${t.after} of 5`, "average score after"));
+      ...(change ? [fact(...change)] : []),
+      fact(`${t.before} to ${t.after}`, "average score out of 5, before and after"),
+      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training on this website`));
     $("totals").hidden = false;
   } catch { /* If the counter is down, the page works the same without totals. */ }
 }
