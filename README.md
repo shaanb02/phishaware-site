@@ -29,6 +29,15 @@ node build.js && node --test
 ```
 This tests the checker rules, the questions, and that every link on the site goes somewhere. It does not test how the pages look.
 
+## Turning on the training totals
+The Training page can show how many people finished and the average score before and after. The numbers live in a Google Sheet.
+1. Make a blank Google Sheet. In it, open Extensions, then Apps Script, and paste in `counter/Code.gs`.
+2. Choose Deploy, New deployment, Web app. Run it as you, and let anyone open it.
+3. Paste the web app address into `STATS_URL` in `static/app.js`.
+4. Change the lines saying scores aren't saved in `training.html` and `legal-notice.html`. A test fails until you do.
+
+Totals show once 10 people have finished. The count is one per browser, so it is close to the number of people but not exact. Someone could still send fake scores, so look at the sheet now and then and delete rows that look wrong.
+
 ## Update the test address
 The test copy is at https://shaanb02.github.io/phishaware-site/. GitHub Pages shows whatever is in the `docs/` folder. `BASE` adds the `/phishaware-site` part to every link.
 ```bash

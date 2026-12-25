@@ -68,6 +68,39 @@ document.querySelectorAll(".dots").forEach(box => {
   for (let i = 0; i < 173; i++) box.append(el("i", { className: i < +box.dataset.clicked ? "on" : "" }));
 });
 
+// ---------- Training totals ----------
+// The address of the Google script in counter/Code.gs. While it's empty, nothing is
+// sent and the totals stay hidden.
+const STATS_URL = "";
+const SHOW_FROM = 10; // an average of only a few people doesn't mean much
+
+async function showTotals() {
+  if (!STATS_URL || !$("totals")) return;
+  try {
+    const t = await (await fetch(STATS_URL)).json();
+    if (!(t.count >= SHOW_FROM)) return;
+    const fact = (big, text) => el("p", {}, el("b", {}, big), text);
+    $("totals").replaceChildren(
+      fact(t.count.toLocaleString("en-US"), "people finished the training here"),
+      fact(`${t.before} of 5`, "average score before"),
+      fact(`${t.after} of 5`, "average score after"));
+    $("totals").hidden = false;
+  } catch { /* If the counter is down, the page works the same without totals. */ }
+}
+
+// Only the first finish in each browser counts. Repeat tries would push the average
+// up, because the person has already seen the answers.
+function sendResult(before, after) {
+  if (!STATS_URL) return;
+  try {
+    if (localStorage.getItem("counted")) return;
+    localStorage.setItem("counted", "yes");
+  } catch { return; } // storage is blocked, so we can't tell if they were counted
+  fetch(STATS_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ track: run.track, before, after }) })
+    .then(showTotals, () => {});
+}
+showTotals();
+
 // ---------- Practice quiz ----------
 let run; // the current attempt: track, answers before and after, start time
 
@@ -131,6 +164,7 @@ function showFinish() {
   const secs = Math.round((Date.now() - run.start) / 1000);
   const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   const before = score("pre"), after = score("post");
+  sendResult(before, after);
   const print = () => printOnly(el("div", { className: "certificate" },
     el("h1", {}, "Certificate of completion"),
     el("p", {}, `${run.track}: phishing and scam awareness training`),
