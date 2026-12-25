@@ -15,17 +15,24 @@ function load() {
 }
 const good = { track: "Students & Schools", before: 2, after: 5 };
 
-test("no trainings yet gives zeros", () => assert.deepEqual(load().api.doGet(), { count: 0, before: 0, after: 0 }));
+test("no trainings yet gives zeros", () => assert.deepEqual(load().api.doGet(), { count: 0, before: 0, after: 0, seconds: 0 }));
 
 test("counts and averages finished trainings", () => {
   const { api, send } = load();
   send(good); send({ ...good, before: 3, after: 4 }); send({ ...good, before: 3, after: 4 });
-  assert.deepEqual(api.doGet(), { count: 3, before: 2.7, after: 4.3 });
+  assert.deepEqual(api.doGet(), { count: 3, before: 2.7, after: 4.3, seconds: 0 });
+});
+
+test("the average time skips entries that have no time", () => {
+  const { api, send } = load();
+  send(good); send({ ...good, seconds: 100 }); send({ ...good, seconds: 201 });
+  assert.equal(api.doGet().count, 3);
+  assert.equal(api.doGet().seconds, 151);
 });
 
 test("refuses bad data", () => {
   const { rows, send } = load();
-  for (const bad of ["not json", "null", { ...good, after: 6 }, { ...good, before: -1 }, { ...good, before: "3" }, { ...good, after: 2.5 }, { ...good, track: "=HACK()" }, {}])
+  for (const bad of ["not json", "null", { ...good, after: 6 }, { ...good, before: -1 }, { ...good, before: "3" }, { ...good, after: 2.5 }, { ...good, seconds: 0 }, { ...good, seconds: 3601 }, { ...good, seconds: "90" }, { ...good, track: "=HACK()" }, {}])
     assert.equal(send(bad).ok, false, JSON.stringify(bad));
   assert.equal(rows.length, 0);
 });
@@ -33,7 +40,7 @@ test("refuses bad data", () => {
 test("extra details are never saved", () => {
   const { rows, send } = load();
   send({ ...good, name: "Someone" });
-  assert.equal(rows[0].length, 4);
+  assert.equal(rows[0].length, 5);
 });
 
 test("the script knows the same trainings as the website", () => {

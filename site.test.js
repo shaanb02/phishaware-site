@@ -54,10 +54,12 @@ test("the homepage shows the training totals and links to the training page", ()
 test("the percentage improvement is worked out correctly", () => {
   const js = fs.readFileSync(path.join(__dirname, "static/app.js"), "utf8");
   const code = js.slice(js.indexOf("function improvement"), js.indexOf("async function showTotals"));
-  const improvement = new Function(code + "; return improvement;")();
-  assert.equal(improvement(1, 5)[0], "400%");
-  assert.equal(improvement(2, 3)[0], "50%");
-  assert.match(improvement(4, 3).join(" "), /^25% lower/); // never hide a drop
-  assert.equal(improvement(3, 3)[0], "0%");
-  assert.equal(improvement(0, 4), null);
+  const { improvement, clock } = new Function(code + "; return { improvement, clock };")();
+  assert.equal(improvement(1, 5), "+400%");
+  assert.equal(improvement(2, 3), "+50%");
+  assert.equal(improvement(4, 3), "-25%"); // never hide a drop
+  assert.equal(improvement(3, 3), "0%");
+  assert.equal(improvement(0, 4), "None yet");
+  assert.equal(clock(95), "1:35");
+  assert.equal(clock(300), "5:00");
 });

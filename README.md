@@ -32,7 +32,7 @@ This tests the checker rules, the questions, and that every link on the site goe
 ## Training totals
 This is on. The steps below are how it was set up, in case it ever needs redoing.
 
-The Training page can show how many people finished and the average score before and after. The numbers live in a Google Sheet.
+The Training page can show how many people finished and the average scores, improvement and training time. The numbers live in a Google Sheet.
 1. Make a blank Google Sheet. In it, open Extensions, then Apps Script, and paste in `counter/Code.gs`.
 2. Choose Deploy, New deployment, Web app. Run it as you, and let anyone open it.
 3. Paste the web app address into `STATS_URL` in `static/app.js`.

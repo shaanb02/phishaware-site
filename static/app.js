@@ -66,39 +66,41 @@ const STATS_URL = "https://script.google.com/macros/s/AKfycbzORg1vHzu2VO6s0h1Pkx
 const SHOW_FROM = 1; // how many people must finish before the totals show
 
 // How much the average score changed, as a percentage of the starting score.
-// Example: 2 of 5 going up to 3 of 5 is 50% higher. Returns null when the starting
-// average is 0, because you can't divide by zero.
+// Example: 2 of 5 going up to 3 of 5 is +50%. A drop shows as a minus.
 function improvement(before, after) {
-  if (!(before > 0)) return null;
+  if (!(before > 0)) return "None yet"; // you can't divide by zero
   const percent = Math.round((after - before) / before * 100);
-  if (percent === 0) return ["0%", "change in average score after the training"];
-  return [`${Math.abs(percent)}%`, `${percent > 0 ? "higher" : "lower"} average score after the training`];
+  return (percent > 0 ? "+" : "") + percent + "%";
 }
+// 95 seconds becomes "1:35"
+const clock = secs => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
 
 async function showTotals() {
   if (!STATS_URL || !$("totals")) return;
   try {
     const t = await (await fetch(STATS_URL)).json();
     if (!(t.count >= SHOW_FROM)) return;
-    const fact = (big, text) => el("p", {}, el("b", {}, big), text);
-    const change = improvement(t.before, t.after);
-    $("totals").replaceChildren(
-      ...(change ? [fact(...change)] : []),
-      fact(`${t.before} to ${t.after}`, "average score out of 5, before and after"),
-      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training on this website`));
+    const box = (big, label) => el("p", {}, el("b", {}, big), label);
+    $("totals-boxes").replaceChildren(
+      box(t.count.toLocaleString("en-US"), t.count === 1 ? "person trained" : "people trained"),
+      box(`${t.before} \u2192 ${t.after}`, "average score out of 5, before and after"),
+      box(improvement(t.before, t.after), "average improvement"),
+      box(t.seconds > 0 ? clock(t.seconds) : "None yet", "average training time"));
     $("totals").hidden = false;
   } catch { /* If the counter is down, the page works the same without totals. */ }
 }
 
 // Only the first finish in each browser counts. Repeat tries would push the average
 // up, because the person has already seen the answers.
-function sendResult(before, after) {
+function sendResult(before, after, seconds) {
   if (!STATS_URL) return;
   try {
     if (localStorage.getItem("counted")) return;
     localStorage.setItem("counted", "yes");
   } catch { return; } // storage is blocked, so we can't tell if they were counted
-  fetch(STATS_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ track: run.track, before, after }) })
+  const result = { track: run.track, before, after };
+  if (seconds >= 1 && seconds <= 3600) result.seconds = seconds; // over an hour means the tab was left open
+  fetch(STATS_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(result) })
     .then(showTotals, () => {});
 }
 showTotals();
@@ -164,9 +166,9 @@ function showReview() {
 
 function showFinish() {
   const secs = Math.round((Date.now() - run.start) / 1000);
-  const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  const time = clock(secs);
   const before = score("pre"), after = score("post");
-  sendResult(before, after);
+  sendResult(before, after, secs);
   const print = () => printOnly(el("div", { className: "certificate" },
     el("h1", {}, "Certificate of completion"),
     el("p", {}, `${run.track}: phishing and scam awareness training`),
