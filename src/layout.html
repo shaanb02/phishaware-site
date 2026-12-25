@@ -7,6 +7,11 @@
 <meta name="description" content="{{description}}">
 <!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
 <meta name="robots" content="noindex">
+<!-- What people see when the link is shared in a text or post. -->
+<meta property="og:title" content="{{title}} | PhishAwareAI">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://www.phishawareai.org/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,9 +49,24 @@
 </main>
 
 <footer>
-  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
-  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
-  <a href="/legal-notice/">Legal and privacy</a>
+  <div>
+    <a class="brand" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+    <p>Free scam awareness training, built by a high school student.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/check-a-message/">Check a message</a>
+    <a href="/training/">Training</a>
+    <a href="/resources/">Tip sheets</a>
+    <a href="/impact/">Research</a>
+    <a href="/how-it-works/">For schools</a>
+    <a href="/about/">About</a>
+    <a href="/contact-us/">Contact</a>
+    <a href="/legal-notice/">Legal and privacy</a>
+  </nav>
+  <div>
+    <b>Got a scam text?</b>
+    <p>Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  </div>
 </footer>
 
 <script src="/checker.js"></script>

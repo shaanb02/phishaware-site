@@ -48,6 +48,5 @@ BASE=/phishaware-site OUT=docs node build.js && BASE=/phishaware-site OUT=docs n
 Then commit and push. When the real domain is connected, build without `BASE`.
 
 ## Before going live
-- Connect the contact form. Right now it does not send anything.
 - Read the Legal and privacy page and make sure it is true for the final setup.
 - Remove the `noindex` line in `src/layout.html` so search engines can find the site.

@@ -7,6 +7,11 @@
 <meta name="description" content="Who runs PhishAwareAI, what this website does with your data, and the rules for using the training tools.">
 <!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
 <meta name="robots" content="noindex">
+<!-- What people see when the link is shared in a text or post. -->
+<meta property="og:title" content="Legal and privacy | PhishAwareAI">
+<meta property="og:description" content="Who runs PhishAwareAI, what this website does with your data, and the rules for using the training tools.">
+<meta property="og:image" content="https://www.phishawareai.org/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/phishaware-site/images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +58,7 @@
     <li><b>Scam checker:</b> what you paste stays in your browser. It isn't stored or sent.</li>
     <li><b>Training:</b> when you finish, the date, the training you took and your two scores are saved in a private Google Sheet, so the site can show how many people finished and the average scores. Your name, IP address and answers to each question aren't put in the sheet. Your browser remembers that you were counted, so you aren't counted twice.</li>
     <li><b>Google:</b> Google runs that sheet, so it sees your IP address when you open the Training page or finish a training.</li>
-    <li><b>Contact form:</b> your details are used only to reply to you. Email me to have them deleted.</li>
+    <li><b>Contact form:</b> it opens your own email app, so this site never stores your message. I use your email only to reply. Ask me and I'll delete it.</li>
     <li><b>Fonts:</b> the lettering loads from Google Fonts, so Google sees your IP address when a page opens.</li>
     <li><b>Tracking:</b> this site has no ads or analytics.</li>
   </ul>
@@ -70,9 +75,24 @@
 </main>
 
 <footer>
-  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
-  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
-  <a href="/phishaware-site/legal-notice/" aria-current="page">Legal and privacy</a>
+  <div>
+    <a class="brand" href="/phishaware-site/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+    <p>Free scam awareness training, built by a high school student.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/phishaware-site/check-a-message/">Check a message</a>
+    <a href="/phishaware-site/training/">Training</a>
+    <a href="/phishaware-site/resources/">Tip sheets</a>
+    <a href="/phishaware-site/impact/">Research</a>
+    <a href="/phishaware-site/how-it-works/">For schools</a>
+    <a href="/phishaware-site/about/">About</a>
+    <a href="/phishaware-site/contact-us/">Contact</a>
+    <a href="/phishaware-site/legal-notice/" aria-current="page">Legal and privacy</a>
+  </nav>
+  <div>
+    <b>Got a scam text?</b>
+    <p>Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  </div>
 </footer>
 
 <script src="/phishaware-site/checker.js"></script>

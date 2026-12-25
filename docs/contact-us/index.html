@@ -7,6 +7,11 @@
 <meta name="description" content="Ask for a free phishing and scam awareness talk or a demo for your school, senior center, medical office or community group.">
 <!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
 <meta name="robots" content="noindex">
+<!-- What people see when the link is shared in a text or post. -->
+<meta property="og:title" content="Request a free talk or demo | PhishAwareAI">
+<meta property="og:description" content="Ask for a free phishing and scam awareness talk or a demo for your school, senior center, medical office or community group.">
+<meta property="og:image" content="https://www.phishawareai.org/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/phishaware-site/images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,35 +49,44 @@
   <div>
     <h1>Request a free talk or demo</h1>
     <p>Tell me about your group and what you'd like to cover.</p>
-    <p>Or email <a href="mailto:shaan.budhabhatti2027@gmail.com">shaan.budhabhatti2027@gmail.com</a></p>
+    <ul class="stack-s plain ask">
+      <li><b>A talk</b> for your class, senior center or community group</li>
+      <li><b>A demo</b> of the phishing test dashboard for your school</li>
+      <li><b>Front-desk training</b> for a medical office</li>
+    </ul>
+    <p>You can also email me directly:<br><a id="c-to" href="mailto:shaan.budhabhatti2027@gmail.com">shaan.budhabhatti2027@gmail.com</a></p>
   </div>
   <form id="contact-form">
-  <label for="c-name">Name</label><input id="c-name" autocomplete="name" required>
-  <label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required>
+  <label for="c-name">Name</label><input id="c-name" autocomplete="name" maxlength="100" required>
   <label for="c-org">Type of group</label>
   <select id="c-org"><option>School</option><option>Senior center or community group</option><option>Medical office</option><option>Family or individual</option><option>Other</option></select>
-  <label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea>
-  <label class="tick"><input type="checkbox" id="c-ok" required> You may store these details to reply to me. I can change my mind at any time.</label>
-  <button class="btn" type="submit">Send request</button>
-  <p id="c-note" role="status"></p>
+  <label for="c-msg">What would you like to cover?</label><textarea id="c-msg" rows="5" maxlength="1500" required></textarea>
+  <button class="btn" type="submit">Write the email</button>
+  <p id="c-note" role="status">This opens your email app with the message filled in. You press send.</p>
 </form>
-</section>
-
-<section class="split">
-  <h2>What you can ask for</h2>
-  <ul class="stack-s plain">
-    <li><b>A talk</b> for your class, senior center or community group</li>
-    <li><b>A demo</b> of the phishing test dashboard</li>
-    <li><b>Front-desk training</b> for a medical office</li>
-  </ul>
 </section>
 
 </main>
 
 <footer>
-  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
-  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
-  <a href="/phishaware-site/legal-notice/">Legal and privacy</a>
+  <div>
+    <a class="brand" href="/phishaware-site/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+    <p>Free scam awareness training, built by a high school student.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/phishaware-site/check-a-message/">Check a message</a>
+    <a href="/phishaware-site/training/">Training</a>
+    <a href="/phishaware-site/resources/">Tip sheets</a>
+    <a href="/phishaware-site/impact/">Research</a>
+    <a href="/phishaware-site/how-it-works/">For schools</a>
+    <a href="/phishaware-site/about/">About</a>
+    <a href="/phishaware-site/contact-us/" aria-current="page">Contact</a>
+    <a href="/phishaware-site/legal-notice/">Legal and privacy</a>
+  </nav>
+  <div>
+    <b>Got a scam text?</b>
+    <p>Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  </div>
 </footer>
 
 <script src="/phishaware-site/checker.js"></script>

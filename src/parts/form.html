@@ -1,10 +1,8 @@
 <form id="contact-form">
-  <label for="c-name">Name</label><input id="c-name" autocomplete="name" required>
-  <label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required>
+  <label for="c-name">Name</label><input id="c-name" autocomplete="name" maxlength="100" required>
   <label for="c-org">Type of group</label>
   <select id="c-org"><option>School</option><option>Senior center or community group</option><option>Medical office</option><option>Family or individual</option><option>Other</option></select>
-  <label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea>
-  <label class="tick"><input type="checkbox" id="c-ok" required> You may store these details to reply to me. I can change my mind at any time.</label>
-  <button class="btn" type="submit">Send request</button>
-  <p id="c-note" role="status"></p>
+  <label for="c-msg">What would you like to cover?</label><textarea id="c-msg" rows="5" maxlength="1500" required></textarea>
+  <button class="btn" type="submit">Write the email</button>
+  <p id="c-note" role="status">This opens your email app with the message filled in. You press send.</p>
 </form>

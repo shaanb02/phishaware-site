@@ -59,15 +59,6 @@ if ($("check-form")) {
   pickSample("toll");
 }
 
-// The list of rules on the "Check a message" page comes straight from checker.js,
-// so the page can never disagree with what the checker really does.
-$("rules")?.append(...RULES.map(r => el("div", {}, el("h3", {}, r.name), el("p", {}, r.tip))));
-
-// ---------- Research dots: one per student ----------
-document.querySelectorAll(".dots").forEach(box => {
-  for (let i = 0; i < 173; i++) box.append(el("i", { className: i < +box.dataset.clicked ? "on" : "" }));
-});
-
 // ---------- Training totals ----------
 // The address of the Google script in counter/Code.gs. Making it empty turns the
 // counter off: nothing is sent and the totals stay hidden.
@@ -201,8 +192,13 @@ document.querySelectorAll("[data-print]").forEach(b => b.onclick = () => {
 });
 
 // ---------- Contact form ----------
-// This is only a preview, so the form does not send anything yet.
+// Opens the visitor's own email app with everything filled in. Nothing goes through
+// this website, so there are no messages to store or leak.
 if ($("contact-form")) $("contact-form").onsubmit = e => {
   e.preventDefault();
-  $("c-note").textContent = "Preview only: nothing was sent.";
+  const org = $("c-org").value;
+  const body = `${$("c-msg").value.trim()}\n\nName: ${$("c-name").value.trim()}\nGroup: ${org}`;
+  // encodeURIComponent keeps symbols like & and ? in the message from breaking the link.
+  location.href = `mailto:${$("c-to").textContent}?subject=${encodeURIComponent("PhishAwareAI request: " + org)}&body=${encodeURIComponent(body)}`;
+  $("c-note").textContent = "Your email app should open with the message ready. Press send there. If nothing opened, email me at the address on this page.";
 };

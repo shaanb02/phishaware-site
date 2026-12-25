@@ -38,3 +38,9 @@ for (const f of files) {
     assert.equal(new Set(ids).size, ids.length, "an id is used twice");
   });
 }
+
+test("the research chart has 173 dots per email, with 60 and 20 filled in", () => {
+  const html = require("fs").readFileSync(require("path").join(__dirname, process.env.OUT || "site", "impact/index.html"), "utf8");
+  assert.equal((html.match(/<i(?: class="on")?><\/i>/g) || []).length, 346);
+  assert.equal((html.match(/<i class="on">/g) || []).length, 80);
+});
