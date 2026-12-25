@@ -44,3 +44,9 @@ test("the research chart has 173 dots per email, with 60 and 20 filled in", () =
   assert.equal((html.match(/<i(?: class="on")?><\/i>/g) || []).length, 346);
   assert.equal((html.match(/<i class="on">/g) || []).length, 80);
 });
+
+test("the homepage shows the training totals and links to the training page", () => {
+  const html = page("index.html");
+  assert.ok(html.includes('id="totals"'));
+  assert.ok(html.includes(`<a href="${BASE}/training/">Take the training and add your score</a>`));
+});

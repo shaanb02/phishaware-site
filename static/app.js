@@ -72,7 +72,7 @@ async function showTotals() {
     if (!(t.count >= SHOW_FROM)) return;
     const fact = (big, text) => el("p", {}, el("b", {}, big), text);
     $("totals").replaceChildren(
-      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training here`),
+      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training on this website`),
       fact(`${t.before} of 5`, "average score before"),
       fact(`${t.after} of 5`, "average score after"));
     $("totals").hidden = false;
