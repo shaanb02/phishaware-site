@@ -38,7 +38,7 @@ The Training page can show how many people finished and the average score before
 3. Paste the web app address into `STATS_URL` in `static/app.js`.
 4. Change the lines saying scores aren't saved in `training.html` and `legal-notice.html`. A test fails until you do.
 
-Totals show once 10 people have finished. The count is one per browser, so it is close to the number of people but not exact. Someone could still send fake scores, so look at the sheet now and then and delete rows that look wrong.
+Totals show from the first person. To wait for more people, raise `SHOW_FROM` in `static/app.js`. The count is one per browser, so it is close to the number of people but not exact. Someone could still send fake scores, so look at the sheet now and then and delete rows that look wrong.
 
 ## Update the test address
 The test copy is at https://shaanb02.github.io/phishaware-site/. GitHub Pages shows whatever is in the `docs/` folder. `BASE` adds the `/phishaware-site` part to every link.

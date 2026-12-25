@@ -72,7 +72,7 @@ document.querySelectorAll(".dots").forEach(box => {
 // The address of the Google script in counter/Code.gs. Making it empty turns the
 // counter off: nothing is sent and the totals stay hidden.
 const STATS_URL = "https://script.google.com/macros/s/AKfycbzORg1vHzu2VO6s0h1PkxQKOV0384YwzrEG-TnhTVy46rT_xMjw0xvRhVmKZUEVxdg4Ug/exec";
-const SHOW_FROM = 10; // an average of only a few people doesn't mean much
+const SHOW_FROM = 1; // how many people must finish before the totals show
 
 async function showTotals() {
   if (!STATS_URL || !$("totals")) return;
@@ -81,7 +81,7 @@ async function showTotals() {
     if (!(t.count >= SHOW_FROM)) return;
     const fact = (big, text) => el("p", {}, el("b", {}, big), text);
     $("totals").replaceChildren(
-      fact(t.count.toLocaleString("en-US"), "people finished the training here"),
+      fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training here`),
       fact(`${t.before} of 5`, "average score before"),
       fact(`${t.after} of 5`, "average score after"));
     $("totals").hidden = false;
