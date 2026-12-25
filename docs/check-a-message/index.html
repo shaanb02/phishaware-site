@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a suspicious message | PhishAwareAI</title>
+<meta name="description" content="Paste a text, email or phone script to see common scam red flags. It runs in your browser and nothing you paste is stored or sent.">
+<!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/phishaware-site/images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/phishaware-site/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The logo is drawn once here and reused with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 17V10c6 0 11-2 16-6 5 4 10 6 16 6v7M8 31c2 6 8 11 16 14 8-3 14-8 16-14"/>
+    <path d="M7 24c5-7 11-10 17-10s12 3 17 10c-5 7-11 10-17 10S12 31 7 24Z"/>
+    <circle cx="24" cy="24" r="4.5"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="/phishaware-site/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="/phishaware-site/check-a-message/" aria-current="page">Check a message</a>
+    <a href="/phishaware-site/training/">Training</a>
+    <a href="/phishaware-site/resources/">Tip sheets</a>
+    <a href="/phishaware-site/impact/">Research</a>
+    <a href="/phishaware-site/how-it-works/">For schools</a>
+    <a href="/phishaware-site/about/">About</a>
+    <a class="btn small" href="/phishaware-site/contact-us/">Request a talk</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="pitch">
+    <h1>Not sure if it's a scam?</h1>
+    <p>Paste the text, email or what the caller said. You'll see the warning signs and what to do next.</p>
+    <p class="proof">Already clicked or replied? <a href="/phishaware-site/resources/#clicked">Here's what to do now</a>.</p>
+  </div>
+  <div class="checker" id="check">
+  <h2>Check a suspicious message</h2>
+  <div class="row samples" role="group" aria-label="Examples to try">
+    <button data-sample="toll">Toll text</button>
+    <button data-sample="bank">Bank call</button>
+    <button data-sample="email">Account email</button>
+    <button data-sample="own">Paste your own</button>
+  </div>
+  <form id="check-form" hidden>
+    <label for="msg">The text, email, or what the caller said</label>
+    <textarea id="msg" rows="4"></textarea>
+    <button class="btn" type="submit">Check for red flags</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It looks for common warning words, so a careful scam can still get past it.</p>
+</div>
+</section>
+
+<section class="stack">
+  <h2>The six things it looks for</h2>
+  <div class="grid three" id="rules"></div>
+</section>
+
+<section class="tint split">
+  <h2>What it can't do</h2>
+  <div class="stack-s">
+    <p>The checker matches common warning words. It doesn't open links or check who really sent a message.</p>
+    <p>A polite scam written just for you can pass with no red flags. A real message can also get flagged, because banks and delivery companies use some of the same words.</p>
+    <p><b>If you didn't expect it, check it yourself.</b> Use a phone number or website you already trust, not one in the message.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
+  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  <a href="/phishaware-site/legal-notice/">Legal and privacy</a>
+</footer>
+
+<script src="/phishaware-site/checker.js"></script>
+<script src="/phishaware-site/questions.js"></script>
+<script src="/phishaware-site/app.js"></script>
+</body>
+</html>

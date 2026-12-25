@@ -1,0 +1,63 @@
+// Builds the finished site into the "site" folder. Run with: node build.js
+//
+// Why: every page needs the same menu and footer. Keeping them once in
+// src/layout.html means one edit updates every page.
+//
+// {{name}} in a page is replaced by the file src/parts/name.html.
+const fs = require("node:fs");
+const path = require("node:path");
+
+// Two optional settings, used for the test address on GitHub Pages:
+//   OUT:  the folder to build into (normally "site")
+//   BASE: the subfolder the site lives in online, like /phishaware-site (normally none)
+const OUT = process.env.OUT || "site";
+const BASE = process.env.BASE || "";
+// Turns href="/about/" into href="/phishaware-site/about/". Links to other sites are left alone.
+const addBase = html => html.replace(/((?:href|src)="|url=)\/(?!\/)/g, `$1${BASE}/`);
+
+const at = (...p) => path.join(__dirname, ...p);
+const read = (...p) => fs.readFileSync(at(...p), "utf8");
+const parts = {};
+for (const f of fs.readdirSync(at("src/parts"))) parts[path.basename(f, ".html")] = read("src/parts", f).trim();
+
+function fill(text, values) {
+  return text.replace(/\{\{([\w-]+)\}\}/g, (tag, name) => {
+    if (!(name in values)) throw new Error(`Nothing called ${tag} exists`);
+    return values[name];
+  });
+}
+
+const pages = fs.readdirSync(at("src/pages")).filter(f => f.endsWith(".html"));
+
+function build() {
+  const layout = read("src/layout.html");
+  fs.cpSync(at("static"), at(OUT), { recursive: true });
+
+  for (const file of pages) {
+    // Each page starts with "title: ..." and "description: ..." lines, then ---
+    const [head, ...rest] = read("src/pages", file).split("\n---\n");
+    const info = Object.fromEntries(head.split("\n").map(line => {
+      const i = line.indexOf(":");
+      return [line.slice(0, i), line.slice(i + 1).trim()];
+    }));
+    const content = fill(rest.join("\n---\n"), parts);
+    let html = fill(layout, { ...info, content });
+
+    const name = path.basename(file, ".html");
+    const isTop = name === "index" || name === "404";
+    // Mark the current page in the menu, for screen readers and the underline.
+    html = html.replace(`<a href="/${name}/">`, `<a href="/${name}/" aria-current="page">`);
+    // about.html becomes about/index.html, so the address is /about/ like on the live site.
+    const out = isTop ? at(OUT, file) : at(OUT, name, "index.html");
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, addBase(html));
+  }
+
+  // The live site's old address for this page, so existing links keep working.
+  fs.mkdirSync(at(OUT, "technical-features-1"), { recursive: true });
+  fs.writeFileSync(at(OUT, "technical-features-1/index.html"),
+    addBase('<!DOCTYPE html><meta charset="utf-8"><title>Page moved</title><meta http-equiv="refresh" content="0; url=/how-it-works/"><a href="/how-it-works/">This page moved</a>\n'));
+}
+
+build();
+console.log(`Built ${pages.length} pages into ${OUT}/`);

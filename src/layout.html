@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | PhishAwareAI</title>
+<meta name="description" content="{{description}}">
+<!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The logo is drawn once here and reused with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 17V10c6 0 11-2 16-6 5 4 10 6 16 6v7M8 31c2 6 8 11 16 14 8-3 14-8 16-14"/>
+    <path d="M7 24c5-7 11-10 17-10s12 3 17 10c-5 7-11 10-17 10S12 31 7 24Z"/>
+    <circle cx="24" cy="24" r="4.5"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="/check-a-message/">Check a message</a>
+    <a href="/training/">Training</a>
+    <a href="/resources/">Tip sheets</a>
+    <a href="/impact/">Research</a>
+    <a href="/how-it-works/">For schools</a>
+    <a href="/about/">About</a>
+    <a class="btn small" href="/contact-us/">Request a talk</a>
+  </nav>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer>
+  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
+  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  <a href="/legal-notice/">Legal and privacy</a>
+</footer>
+
+<script src="/checker.js"></script>
+<script src="/questions.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

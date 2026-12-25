@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research and results | PhishAwareAI</title>
+<meta name="description" content="In a study of 173 high school students, clicks on a simulated phishing email fell from 34.7% to 11.6% in one week. See the results and the limits.">
+<!-- Keeps this unfinished preview out of search engines. Remove when it goes live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/phishaware-site/images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/phishaware-site/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The logo is drawn once here and reused with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 17V10c6 0 11-2 16-6 5 4 10 6 16 6v7M8 31c2 6 8 11 16 14 8-3 14-8 16-14"/>
+    <path d="M7 24c5-7 11-10 17-10s12 3 17 10c-5 7-11 10-17 10S12 31 7 24Z"/>
+    <circle cx="24" cy="24" r="4.5"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="/phishaware-site/"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="/phishaware-site/check-a-message/">Check a message</a>
+    <a href="/phishaware-site/training/">Training</a>
+    <a href="/phishaware-site/resources/">Tip sheets</a>
+    <a href="/phishaware-site/impact/" aria-current="page">Research</a>
+    <a href="/phishaware-site/how-it-works/">For schools</a>
+    <a href="/phishaware-site/about/">About</a>
+    <a class="btn small" href="/phishaware-site/contact-us/">Request a talk</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="top">
+  <h1>Clicks fell from 60 students to 20 in one week</h1>
+  <p>PhishAwareAI was tested with 173 students at one high school. The study was published in the National High School Journal of Science in October 2026.</p>
+  <div class="row"><a class="btn" href="https://nhsjs.com/2026/development-and-evaluation-of-a-low-cost-web-based-phishing-simulation-platform-for-cybersecurity-awareness-in-educational-settings/">Read the paper</a></div>
+</section>
+
+<section class="research">
+  <div class="dots-pair">
+  <figure><div class="dots" data-clicked="60" role="img" aria-label="60 of 173 students clicked"></div><figcaption><b>60 clicked</b> First email, 34.7%</figcaption></figure>
+  <figure><div class="dots" data-clicked="20" role="img" aria-label="20 of 173 students clicked"></div><figcaption><b>20 clicked</b> One week later, 11.6%</figcaption></figure>
+</div>
+  <div class="facts">
+    <p><b>34.7%</b> clicked the first email</p>
+    <p><b>11.6%</b> clicked one week later</p>
+    <div><p>That is 66.7% fewer clicks. A drop this large is very unlikely to be chance (McNemar's test, p &lt; .0001).</p></div>
+  </div>
+</section>
+
+<section class="tint stack">
+  <h2>What each student did</h2>
+  <ul class="bars">
+    <li style="--n:100"><span>Never clicked</span><b>100</b></li>
+    <li style="--n:53" class="good"><span>Clicked the first time, then didn't</span><b>53</b></li>
+    <li style="--n:13" class="bad"><span>Clicked only the second time</span><b>13</b></li>
+    <li style="--n:7" class="bad"><span>Clicked both times</span><b>7</b></li>
+  </ul>
+  <p>Of the 60 students who clicked the first time, 53 (88.3%) did not click again. 17 of the 60 finished the full lesson, and 3 of those 17 clicked again.</p>
+</section>
+
+<section class="stack">
+  <h2>How the study worked</h2>
+  <ol class="grid three steps-list">
+    <li><h3>First email</h3><p>All 173 students got the same simulated phishing email, with approval from the principal and the district IT director.</p></li>
+    <li><h3>Short lesson</h3><p>Students who clicked were offered a self-paced lesson on the red flags they missed.</p></li>
+    <li><h3>Second email</h3><p>One week later, all 173 students got the same email again.</p></li>
+  </ol>
+</section>
+
+<section class="tint split">
+  <h2>What the study can't prove</h2>
+  <ul class="stack-s plain">
+    <li><b>There was no comparison group.</b> We can't be sure the lesson caused the drop.</li>
+    <li><b>The email was the same both times.</b> Some students may have remembered it or been warned by friends.</li>
+    <li><b>It was one suburban high school.</b> Other groups may respond differently.</li>
+    <li><b>It only measured clicks.</b> It didn't measure whether students reported the email.</li>
+  </ul>
+</section>
+
+<section class="split">
+  <h2>What's next</h2>
+  <div class="stack-s">
+    <p>Workshops are planned for winter 2027 with 5 senior centers and 5 medical offices. Attendance and before-and-after quiz results will be posted here after each one.</p>
+    <p>The training now covers scam texts and phone calls as well as email. The platform's code is <a href="https://github.com/shaanb02/phishing-trainer">open source on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Bring this to your group</h2>
+  <p>Talks, demos and training are free.</p>
+  <a class="btn" href="/phishaware-site/contact-us/">Request a free talk or demo</a>
+</section>
+
+</main>
+
+<footer>
+  <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>PhishAwareAI</span>
+  <p>Got a scam text? Forward it to 7726 or report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
+  <a href="/phishaware-site/legal-notice/">Legal and privacy</a>
+</footer>
+
+<script src="/phishaware-site/checker.js"></script>
+<script src="/phishaware-site/questions.js"></script>
+<script src="/phishaware-site/app.js"></script>
+</body>
+</html>

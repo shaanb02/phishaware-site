@@ -1,0 +1,40 @@
+// Checks the finished pages: links work, nothing left unfilled. Run "node build.js" first.
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+// Same optional settings as build.js, so the GitHub Pages copy can be tested too.
+const site = path.join(__dirname, process.env.OUT || "site");
+const BASE = process.env.BASE || "";
+const files = fs.readdirSync(site, { recursive: true }).filter(f => f.endsWith("index.html") || f === "404.html");
+const page = f => fs.readFileSync(path.join(site, f), "utf8");
+
+// Turns /about/ into the file about/index.html
+const toFile = url => {
+  assert.ok(url.startsWith(BASE + "/"), `${url} is missing ${BASE}`);
+  url = url.slice(BASE.length);
+  return path.join(site, url.endsWith("/") ? url + "index.html" : url);
+};
+
+// 10 pages plus the redirect from the old address
+test("all pages were built", () => assert.equal(files.length, 11));
+
+for (const f of files) {
+  test(`${f}: links, images and scripts exist`, () => {
+    const html = page(f);
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
+      const [target, id] = url.split("#");
+      const file = target ? toFile(target) : path.join(site, f);
+      assert.ok(fs.existsSync(file), `${url} is missing`);
+      if (id) assert.ok(fs.readFileSync(file, "utf8").includes(`id="${id}"`), `nothing has the id in ${url}`);
+    }
+  });
+  test(`${f}: tidy`, () => {
+    const html = page(f);
+    assert.ok(!/\{\{|lorem ipsum|\u2014/i.test(html), "found a leftover placeholder or em dash");
+    if (f.startsWith("technical-features-1")) return; // redirect page
+    assert.equal([...html.matchAll(/<h1/g)].length, 1, "needs exactly one h1");
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, ids.length, "an id is used twice");
+  });
+}

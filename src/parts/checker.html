@@ -1,0 +1,16 @@
+<div class="checker" id="check">
+  <h2>Check a suspicious message</h2>
+  <div class="row samples" role="group" aria-label="Examples to try">
+    <button data-sample="toll">Toll text</button>
+    <button data-sample="bank">Bank call</button>
+    <button data-sample="email">Account email</button>
+    <button data-sample="own">Paste your own</button>
+  </div>
+  <form id="check-form" hidden>
+    <label for="msg">The text, email, or what the caller said</label>
+    <textarea id="msg" rows="4"></textarea>
+    <button class="btn" type="submit">Check for red flags</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It looks for common warning words, so a careful scam can still get past it.</p>
+</div>
