@@ -69,9 +69,9 @@ document.querySelectorAll(".dots").forEach(box => {
 });
 
 // ---------- Training totals ----------
-// The address of the Google script in counter/Code.gs. While it's empty, nothing is
-// sent and the totals stay hidden.
-const STATS_URL = "";
+// The address of the Google script in counter/Code.gs. Making it empty turns the
+// counter off: nothing is sent and the totals stay hidden.
+const STATS_URL = "https://script.google.com/macros/s/AKfycbzORg1vHzu2VO6s0h1PkxQKOV0384YwzrEG-TnhTVy46rT_xMjw0xvRhVmKZUEVxdg4Ug/exec";
 const SHOW_FROM = 10; // an average of only a few people doesn't mean much
 
 async function showTotals() {
