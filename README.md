@@ -1,6 +1,6 @@
 # PhishAwareAI website
 
-A new design for phishawareai.org. It is a preview: the live site has not been changed.
+The code for https://www.phishawareai.org. It is hosted free on GitHub Pages. The domain and email are still at IONOS, so keep that plan.
 
 ## Look at it
 ```bash
@@ -40,13 +40,12 @@ The Training page can show how many people finished and the average scores, impr
 
 Totals show from the first person. To wait for more people, raise `SHOW_FROM` in `static/app.js`. The count is one per browser, so it is close to the number of people but not exact. Someone could still send fake scores, so look at the sheet now and then and delete rows that look wrong.
 
-## Update the test address
-The test copy is at https://shaanb02.github.io/phishaware-site/. GitHub Pages shows whatever is in the `docs/` folder. `BASE` adds the `/phishaware-site` part to every link.
+## Update the live site
+GitHub Pages shows whatever is in the `docs/` folder. `static/CNAME` tells GitHub which domain to use, so don't delete it.
 ```bash
-BASE=/phishaware-site OUT=docs node build.js && BASE=/phishaware-site OUT=docs node --test
+OUT=docs node build.js && OUT=docs node --test
 ```
-Then commit and push. When the real domain is connected, build without `BASE`.
+Then commit and push. Changes show up after a minute or two.
 
-## Before going live
-- Read the Legal and privacy page and make sure it is true for the final setup.
-- Remove the `noindex` line in `src/layout.html` so search engines can find the site.
+## If the domain ever needs to go back
+In IONOS, open phishawareai.org, choose Adjust destination, and connect it to MyWebsite NOW again.

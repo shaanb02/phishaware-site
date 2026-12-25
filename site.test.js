@@ -68,3 +68,9 @@ test("every script and style link carries its version", () => {
   for (const f of files.filter(f => !f.startsWith("technical-features-1")))
     assert.equal((page(f).match(/\.(?:css|js)\?v=[0-9a-f]{8}"/g) || []).length, 4, f);
 });
+
+test("the live copy is ready for search engines and its own domain", () => {
+  if (BASE) return; // the test-address copy
+  assert.ok(files.every(f => !/noindex/.test(page(f))));
+  assert.equal(fs.readFileSync(path.join(site, "CNAME"), "utf8").trim(), "www.phishawareai.org");
+});
