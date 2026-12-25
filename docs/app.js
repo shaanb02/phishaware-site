@@ -72,6 +72,9 @@ document.querySelectorAll(".dots").forEach(box => {
 // The address of the Google script in counter/Code.gs. Making it empty turns the
 // counter off: nothing is sent and the totals stay hidden.
 const STATS_URL = "https://script.google.com/macros/s/AKfycbzORg1vHzu2VO6s0h1PkxQKOV0384YwzrEG-TnhTVy46rT_xMjw0xvRhVmKZUEVxdg4Ug/exec";
+// true while the Google Sheet has made-up TEST rows in it, so nobody takes them for real
+// people. Delete those rows, then set this to false, before the site goes live.
+const HAS_TEST_DATA = true;
 const SHOW_FROM = 1; // how many people must finish before the totals show
 
 async function showTotals() {
@@ -84,6 +87,7 @@ async function showTotals() {
       fact(t.count.toLocaleString("en-US"), `${t.count === 1 ? "person" : "people"} finished the training here`),
       fact(`${t.before} of 5`, "average score before"),
       fact(`${t.after} of 5`, "average score after"));
+    if (HAS_TEST_DATA) $("totals").append(el("p", { className: "test-note" }, "These totals include made-up test data."));
     $("totals").hidden = false;
   } catch { /* If the counter is down, the page works the same without totals. */ }
 }

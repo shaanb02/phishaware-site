@@ -109,6 +109,7 @@ progress::-webkit-progress-value { background: var(--teal); }
 progress::-moz-progress-bar { background: var(--teal); }
 .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px clamp(24px, 4vw, 56px); margin-top: clamp(32px, 4vw, 52px); border-top: 2px solid var(--ink); padding-top: 24px; }
 .totals b { display: block; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; }
+.test-note { grid-column: 1 / -1; justify-self: start; padding: 6px 12px; border-radius: 6px; background: var(--yellow); font-weight: 600; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .answers button { min-height: 60px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 800; font-size: 1.125rem; }
 .answers button:hover { background: var(--yellow); }
