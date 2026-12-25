@@ -36,6 +36,12 @@ function fill(text, values) {
   });
 }
 
+// Browsers keep files for about 10 minutes. Adding a code made from the file's contents
+// (app.js?v=3f2a...) makes them fetch the new file whenever it changes, so an old saved
+// script never runs on a new page.
+const version = file => require("node:crypto").createHash("sha256").update(read("static", file)).digest("hex").slice(0, 8);
+const addVersions = html => html.replace(/(?:href|src)="\/([\w-]+\.(?:css|js))"/g, (tag, file) => tag.replace(file, `${file}?v=${version(file)}`));
+
 const pages = fs.readdirSync(at("src/pages")).filter(f => f.endsWith(".html"));
 
 function build() {
@@ -59,7 +65,7 @@ function build() {
     // about.html becomes about/index.html, so the address is /about/ like on the live site.
     const out = isTop ? at(OUT, file) : at(OUT, name, "index.html");
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, addBase(html));
+    fs.writeFileSync(out, addBase(addVersions(html)));
   }
 
   // The live site's old address for this page, so existing links keep working.

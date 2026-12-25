@@ -23,7 +23,7 @@ for (const f of files) {
   test(`${f}: links, images and scripts exist`, () => {
     const html = page(f);
     for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
-      const [target, id] = url.split("#");
+      const [target, id] = url.replace(/\?v=[0-9a-f]{8}$/, "").split("#"); // the version tag is not part of the file name
       const file = target ? toFile(target) : path.join(site, f);
       assert.ok(fs.existsSync(file), `${url} is missing`);
       if (id) assert.ok(fs.readFileSync(file, "utf8").includes(`id="${id}"`), `nothing has the id in ${url}`);
@@ -62,4 +62,9 @@ test("the percentage improvement is worked out correctly", () => {
   assert.equal(improvement(0, 4), "None yet");
   assert.equal(clock(95), "1:35");
   assert.equal(clock(300), "5:00");
+});
+
+test("every script and style link carries its version", () => {
+  for (const f of files.filter(f => !f.startsWith("technical-features-1")))
+    assert.equal((page(f).match(/\.(?:css|js)\?v=[0-9a-f]{8}"/g) || []).length, 4, f);
 });
