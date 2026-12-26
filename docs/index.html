@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=2573660b">
+<link rel="stylesheet" href="/style.css?v=c8a7ae9c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
 </header>
 
 <main id="main">
-<section class="hero">
+<section class="hero home">
   <div class="pitch">
     <h1>Learn to spot the scam before you click</h1>
     <p>Free phishing and scam awareness for schools, families, medical offices and community groups.</p>
@@ -71,28 +71,27 @@
   <div id="result" aria-live="polite"></div>
   <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It can miss scams, so check anything you didn't expect.</p>
 </div>
-</section>
 
-<section class="proofs" id="results">
-  <!-- These come from the detector's hidden test. The full table is on the "Check a message" page.
-     If the detector changes, run its test again and update both places. -->
-<div class="totals" id="scores">
-  <h2>How often the scam checker is right</h2>
-  <div class="boxes">
-    <p><b>84%</b>184 of 218 phishing texts caught</p>
-    <p><b>86%</b>470 of 546 kinds of newer phishing texts caught</p>
-    <p><b>99%</b>159 of 160 scam calls written by AI caught</p>
-    <p><b>65%</b>13 of 20 real scam calls from YouTube caught</p>
+  <!-- Results shown beside the checker on the homepage. The checker scores come from the detector's
+     hidden test, and the full table is on the "Check a message" page. If the detector changes,
+     run its test again and update both places. app.js fills in the training numbers. -->
+<div class="results" id="results">
+  <div class="panel" id="scores">
+    <h2>How often the scam checker is right</h2>
+    <div class="boxes">
+      <p><b>84%</b>184 of 218 phishing texts</p>
+      <p><b>86%</b>470 of 546 kinds of newer texts</p>
+      <p><b>99%</b>159 of 160 calls written by AI</p>
+      <p><b>65%</b>13 of 20 real scam calls</p>
+    </div>
+    <p>Wrongly flagged 3 of 2,377 personal texts (0.1%) and 27 of 160 safe practice calls (17%). <a href="/check-a-message/#tested">See the full results</a></p>
   </div>
-  <p>Tested on public messages it had never seen. It wrongly flagged 3 of 2,377 personal texts (0.1%) and 27 of 160 safe practice calls (17%). <a href="/check-a-message/#tested">See the full results</a></p>
+  <div class="panel" id="totals" hidden>
+    <h2>Live training results</h2>
+    <div id="totals-boxes" class="boxes"></div>
+    <p>Separate from our study of 173 students. <a href="/training/">Take the training and add your score</a></p>
+  </div>
 </div>
-  <!-- app.js fills in the four boxes. If it can't reach the counter, this stays hidden. -->
-<div id="totals" class="totals" hidden>
-  <h2>Live training results</h2>
-  <div id="totals-boxes" class="boxes"></div>
-  <p>We save only the date, the training, the scores and the time. Never names or emails. These numbers are separate from our published study of 173 students, where clicks fell from 34.7% to 11.6%.</p>
-</div>
-  <p class="join"><a href="/training/">Take the training and add your score</a></p>
 </section>
 
 <section class="research" id="research">
@@ -127,6 +126,7 @@
 </div>
   </div>
   <div id="quiz" hidden></div>
+  <p class="saved">We save only the date, the training, the scores and the time. Never names or emails.</p>
 </section>
 
 <section class="schools" id="schools">
