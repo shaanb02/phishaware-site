@@ -7,10 +7,11 @@
     <button data-sample="own">Paste your own</button>
   </div>
   <form id="check-form" hidden>
-    <label for="msg">The text, email, or what the caller said</label>
-    <textarea id="msg" rows="4"></textarea>
-    <button class="btn" type="submit">Check for red flags</button>
+    <label for="msg">The text, or what the caller said</label>
+    <textarea id="msg" rows="4" aria-describedby="msg-help"></textarea>
+    <p class="fine" id="msg-help">For a call, you can write it like this. Caller: Your account is locked. Me: Who is this?</p>
+    <button class="btn" type="submit">Check for warning signs</button>
   </form>
   <div id="result" aria-live="polite"></div>
-  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It looks for common warning words, so a careful scam can still get past it.</p>
+  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It can miss scams, so check anything you didn't expect.</p>
 </div>

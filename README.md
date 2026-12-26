@@ -19,7 +19,7 @@ Then open http://localhost:8793. You need Node, but there is nothing to install.
 - `src/layout.html`: the menu and footer that every page shares
 - `src/parts/`: pieces used on more than one page. `{{checker}}` in a page means "put parts/checker.html here"
 - `static/style.css`: colours, fonts and layout
-- `static/checker.js`: the rules that find scam red flags
+- `static/detector.js`: finds the scam warning signs. This is a copy; the original, its tests and its accuracy scores are in the scam-detector project
 - `static/questions.js`: the practice questions, copied from the live site
 - `static/app.js`: makes the menu, checker, quiz, printing and form work
 

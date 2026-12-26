@@ -3,32 +3,29 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { checkMessage } = require("./static/checker.js");
+const { detect } = require("./static/detector.js");
 const TRACKS = new Function(fs.readFileSync(path.join(__dirname, "static/questions.js"), "utf8") + "; return TRACKS;")();
 
-test("a fake toll text is high risk", () => {
-  const r = checkMessage("FINAL NOTICE: E-ZPass unpaid toll of $6.99. Pay immediately at https://bit.ly/x");
-  assert.equal(r.level, "high");
+// The full detector tests live with the detector project. These check the parts this site relies on.
+const app = fs.readFileSync(path.join(__dirname, "static/app.js"), "utf8");
+const SAMPLES = new Function(app.match(/const SAMPLES = \{[\s\S]*?\n\};/)[0] + "; return SAMPLES;")();
+
+test("every example on the page is a likely scam with reasons", () => {
+  for (const [name, message] of Object.entries(SAMPLES)) {
+    const r = detect(message);
+    assert.equal(r.level, "likely", name);
+    for (const f of r.flags) assert.ok(f.name && f.why);
+  }
 });
 
-test("a normal message has no flags", () => {
-  const r = checkMessage("Practice moved to 4pm, see you there");
-  assert.equal(r.level, "none");
-  assert.equal(r.hits.length, 0);
-});
-
-test("one or two flags is medium", () => {
-  assert.equal(checkMessage("What is the wifi password?").level, "medium");
+test("a normal message has no warning signs", () => {
+  assert.deepEqual(detect("Practice moved to 4pm, see you there").flags, []);
 });
 
 test("the pieces always add back up to the original message", () => {
   for (const s of ["", "hi", "URGENT <b>password</b> social security", "medicare", "bit.ly/a bit.ly/b"]) {
-    assert.equal(checkMessage(s).pieces.map(p => p.text).join(""), s);
+    assert.equal(detect(s).pieces.map(p => p.text).join(""), s);
   }
-});
-
-test("checking twice gives the same answer", () => {
-  assert.deepEqual(checkMessage("urgent password"), checkMessage("urgent password"));
 });
 
 test("every track has 5 questions before and 5 after, each with an explanation", () => {

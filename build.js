@@ -22,8 +22,8 @@ for (const f of fs.readdirSync(at("src/parts"))) parts[path.basename(f, ".html")
 
 // The list on the "Check a message" page is made from the checker's own rules,
 // so the page can never disagree with what the checker really does.
-const { RULES } = require("./static/checker.js");
-parts.rules = RULES.map(r => `<div><h3>${r.name}</h3><p>${r.tip}</p></div>`).join("\n");
+const { SIGNS } = require("./static/detector.js");
+parts.rules = [...SIGNS].sort((a, b) => b.points - a.points).map(s => `<div><h3>${s.name}</h3><p>${s.why}</p></div>`).join("\n");
 
 // One dot per student (173), drawn here so the chart shows even if scripts don't load.
 parts.dots = parts.dots.replace(/data-clicked="(\d+)"([^>]*)>/g, (_, clicked, rest) =>

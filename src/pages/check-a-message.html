@@ -1,25 +1,41 @@
 title: Check a suspicious message
-description: Paste a text, email or phone script to see common scam red flags. It runs in your browser and nothing you paste is stored or sent.
+description: Paste a text or phone script to see the scam warning signs in it and why each one matters. It runs in your browser and nothing you paste is stored or sent.
 ---
 <section class="hero">
   <div class="pitch">
     <h1>Not sure if it's a scam?</h1>
-    <p>Paste the text, email or what the caller said. You'll see the warning signs and what to do next.</p>
+    <p>Paste the text or what the caller said. You'll see the warning signs and what to do next.</p>
     <p class="proof">Already clicked or replied? <a href="/resources/#clicked">Here's what to do now</a>.</p>
   </div>
   {{checker}}
 </section>
 
 <section class="stack">
-  <h2>The six things it looks for</h2>
+  <h2>What it looks for</h2>
   <div class="grid three">{{rules}}</div>
+</section>
+
+<section class="stack" id="tested">
+  <h2>How often it's right</h2>
+  <p>We tested it on public scam messages it had never seen.</p>
+  <table class="scores">
+    <thead><tr><th scope="col">Tested on</th><th scope="col">Scams caught</th><th scope="col">Safe ones flagged by mistake</th></tr></thead>
+    <tbody>
+      <tr><td>218 phishing texts and 2,377 personal texts</td><td>84%</td><td>0.1%</td></tr>
+      <tr><td>546 kinds of newer phishing texts</td><td>86%</td><td>Not tested</td></tr>
+      <tr><td>320 practice calls written by AI</td><td>99%</td><td>17%</td></tr>
+      <tr><td>20 real scam calls from YouTube</td><td>65%</td><td>Not tested</td></tr>
+    </tbody>
+  </table>
+  <p>Real calls are its weak spot. We haven't tested it on emails, and real texts from banks and stores may get flagged more often than personal ones.</p>
+  <p class="fine">Data: <a href="https://data.mendeley.com/datasets/f45bkkt8pr/1">SMS Phishing Dataset</a> by Mishra and Soni (CC BY 4.0), <a href="https://github.com/wspr-ncsu/sms-phishing">NC State SMS phishing data</a> (MIT), and <a href="https://huggingface.co/BothBosu">BothBosu's scam call sets</a> (Apache 2.0).</p>
 </section>
 
 <section class="tint split">
   <h2>What it can't do</h2>
   <div class="stack-s">
-    <p>The checker matches common warning words. It doesn't open links or check who really sent a message.</p>
-    <p>A polite scam written just for you can pass with no red flags. A real message can also get flagged, because banks and delivery companies use some of the same words.</p>
+    <p>The checker looks for common scam wording and odd web addresses. It doesn't open links or check who really sent a message.</p>
+    <p>A polite scam written just for you can pass with no warning signs. A real message can also get flagged, because banks and delivery companies use some of the same words.</p>
     <p><b>If you didn't expect it, check it yourself.</b> Use a phone number or website you already trust, not one in the message.</p>
   </div>
 </section>

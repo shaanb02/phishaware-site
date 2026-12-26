@@ -46,7 +46,7 @@ header { position: sticky; top: 0; z-index: 5; display: flex; align-items: cente
 #menu a:not(.btn):hover, #menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 #menu-btn { display: none; min-height: 44px; padding: 6px 16px; background: none; color: #fff; border: 2px solid #ffffff80; border-radius: 8px; }
 
-.hero { background: var(--deep); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(36px, 5vw, 72px); }
+.hero { background: var(--deep); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: start; padding-block: clamp(36px, 5vw, 72px); }
 .pitch { display: grid; gap: 24px; }
 .pitch > p:first-of-type { font-size: 1.25rem; line-height: 1.45; max-width: 36ch; }
 .proof { color: #cfe6e2; }
@@ -66,9 +66,12 @@ form .btn { justify-self: start; margin-top: 8px; }
 .message { background: #e9f1ef; border-radius: 18px 18px 18px 4px; padding: 16px 18px; font-size: 1.125rem; line-height: 1.7; max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 mark { background: var(--yellow); color: inherit; padding: 2px 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .verdict { font-weight: 800; font-size: 1.125rem; }
-.verdict.high { color: var(--red); }
+.verdict.likely { color: var(--red); }
 .flags { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .97rem; line-height: 1.4; }
 .flags b { display: block; }
+.flags .found { display: block; color: var(--soft); overflow-wrap: anywhere; }
+.scores { border-collapse: collapse; width: 100%; max-width: 760px; }
+.scores th, .scores td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 
 .research { display: grid; gap: clamp(32px, 4vw, 52px); }
 .dots-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }

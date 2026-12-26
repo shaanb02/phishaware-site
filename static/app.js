@@ -25,16 +25,23 @@ const SAMPLES = {
   email: "URGENT: Your Medicare benefits will be suspended today. Click here to confirm your identity and Social Security number now."
 };
 const VERDICTS = {
-  high: n => `Likely a scam: ${n} red flags`,
-  medium: n => `Be careful: ${n} red flag${n > 1 ? "s" : ""}`,
-  none: () => "No common red flags found"
+  likely: n => `Likely a scam: ${n} warning sign${n > 1 ? "s" : ""}`,
+  careful: n => `Be careful: ${n} warning sign${n > 1 ? "s" : ""}`,
+  none: n => n ? "Only a weak warning sign" : "No warning signs found"
 };
 
 function showResult(text) {
-  const { hits, pieces, level } = checkMessage(text);
-  const message = el("p", { className: "message" }, ...pieces.map(p => p.flag ? el("mark", {}, p.text) : p.text));
-  const verdict = el("p", { className: "verdict " + level }, VERDICTS[level](hits.length));
-  const list = el("ul", { className: "flags" }, ...hits.map(h => el("li", {}, el("b", {}, h.name), h.tip)));
+  const { flags, pieces, level } = ScamDetector.detect(text);
+  // Three signs can point at the same link. Only list the strongest one.
+  const linkSigns = ["bad-link", "money-link", "any-link"];
+  const strongest = linkSigns.find(id => flags.some(f => f.id === id));
+  const shown = flags.filter(f => !linkSigns.includes(f.id) || f.id === strongest);
+  const message = el("p", { className: "message" }, ...pieces.map(p => p.flag ? el("mark", { title: p.flag }, p.text) : p.text));
+  const verdict = el("p", { className: "verdict " + level }, VERDICTS[level](shown.length));
+  const list = el("ul", { className: "flags" }, ...shown.map(f => {
+    const found = f.quotes.slice(0, 2).map(q => `"${q.length > 60 ? q.slice(0, 57) + "..." : q}"`).join(", ");
+    return el("li", {}, el("b", {}, f.name), ...(found ? [el("span", { className: "found" }, found)] : []), f.note ? `${f.why} ${f.note}` : f.why);
+  }));
   const next = el("p", {}, level === "none"
     ? "That doesn't prove it's safe. If you didn't expect it, check using a phone number or website you look up yourself."
     : "Don't click, reply or call the number in the message.");
