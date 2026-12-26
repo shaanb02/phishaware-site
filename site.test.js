@@ -45,12 +45,17 @@ test("the research chart has 173 dots per email, with 60 and 20 filled in", () =
   assert.equal((html.match(/<i class="on">/g) || []).length, 80);
 });
 
-test("the homepage scores match the table on the Check a message page", () => {
+test("the homepage scores match the table, and every count matches its percentage", () => {
   const read = file => fs.readFileSync(path.join(__dirname, file), "utf8");
   const table = read("src/pages/check-a-message.html").match(/<table[\s\S]*<\/table>/)[0];
-  const scores = [...read("src/parts/scores.html").matchAll(/<b>([\d.]+%)<\/b>/g)].map(m => m[1]);
-  assert.equal(scores.length, 4);
-  for (const score of [...scores, "0.1%", "17%"]) assert.ok(table.includes(`<td>${score}</td>`), score);
+  const cells = [...table.matchAll(/<td>([\d,]+) of ([\d,]+) \(([\d.]+)%\)<\/td>/g)];
+  assert.equal(cells.length, 6);
+  const scores = read("src/parts/scores.html");
+  for (const [, some, all, percent] of cells) {
+    const exact = 100 * some.replace(",", "") / all.replace(",", "");
+    assert.equal(Number(exact.toFixed(exact < 1 ? 1 : 0)), Number(percent));
+    assert.ok(scores.includes(`${some} of ${all} `) && scores.includes(`${percent}%`), `${some} of ${all}`);
+  }
 });
 
 test("the homepage shows the training totals and links to the training page", () => {
