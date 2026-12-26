@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a suspicious message | PhishAwareAI</title>
-<meta name="description" content="Paste a text, email or phone script to see common scam red flags. It runs in your browser and nothing you paste is stored or sent.">
+<meta name="description" content="Paste a text or phone script to see the scam warning signs in it and why each one matters. It runs in your browser and nothing you paste is stored or sent.">
 <!-- What people see when the link is shared in a text or post. -->
 <meta property="og:title" content="Check a suspicious message | PhishAwareAI">
-<meta property="og:description" content="Paste a text, email or phone script to see common scam red flags. It runs in your browser and nothing you paste is stored or sent.">
+<meta property="og:description" content="Paste a text or phone script to see the scam warning signs in it and why each one matters. It runs in your browser and nothing you paste is stored or sent.">
 <meta property="og:image" content="https://www.phishawareai.org/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=e99ed467">
+<link rel="stylesheet" href="/style.css?v=2573660b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 <section class="hero">
   <div class="pitch">
     <h1>Not sure if it's a scam?</h1>
-    <p>Paste the text, email or what the caller said. You'll see the warning signs and what to do next.</p>
+    <p>Paste the text or what the caller said. You'll see the warning signs and what to do next.</p>
     <p class="proof">Already clicked or replied? <a href="/resources/#clicked">Here's what to do now</a>.</p>
   </div>
   <div class="checker" id="check">
@@ -58,30 +58,68 @@
     <button data-sample="own">Paste your own</button>
   </div>
   <form id="check-form" hidden>
-    <label for="msg">The text, email, or what the caller said</label>
-    <textarea id="msg" rows="4"></textarea>
-    <button class="btn" type="submit">Check for red flags</button>
+    <label for="msg">The text, or what the caller said</label>
+    <textarea id="msg" rows="4" aria-describedby="msg-help"></textarea>
+    <p class="fine" id="msg-help">For a call, you can write it like this. Caller: Your account is locked. Me: Who is this?</p>
+    <button class="btn" type="submit">Check for warning signs</button>
   </form>
   <div id="result" aria-live="polite"></div>
-  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It looks for common warning words, so a careful scam can still get past it.</p>
+  <p class="fine">Runs in your browser. Nothing you paste is stored or sent. It can miss scams, so check anything you didn't expect.</p>
 </div>
 </section>
 
 <section class="stack">
-  <h2>The six things it looks for</h2>
-  <div class="grid three"><div><h3>Urgency or threats</h3><p>Scammers create panic so you act before you check.</p></div>
-<div><h3>Unusual payment request</h3><p>Real agencies and banks don't demand payment by gift card, crypto or wire.</p></div>
-<div><h3>Private info or one-time code</h3><p>Never share codes, passwords or Social Security numbers by text, email or an incoming call.</p></div>
-<div><h3>Suspicious link</h3><p>Don't use links in messages you didn't expect. Type the official website address yourself.</p></div>
-<div><h3>Claims to be someone you trust</h3><p>Check with the phone number on your card, your bill or a .gov website.</p></div>
-<div><h3>Unexpected prize, refund or fee</h3><p>Small tolls, missed deliveries and surprise refunds are common bait.</p></div></div>
+  <h2>What it looks for</h2>
+  <div class="grid three"><div><h3>Asks for a login code</h3><p>A code sent to your phone proves it's you. Anyone asking for it is trying to get into your account.</p></div>
+<div><h3>Unusual way to pay</h3><p>Gift cards, wires and crypto are almost impossible to get back. No real company or agency makes you pay that way.</p></div>
+<div><h3>Wants control of your computer</h3><p>Remote access lets a stranger see and control everything on your computer, including your bank.</p></div>
+<div><h3>Costs money to reply or call</h3><p>The number or text service charges you, sometimes every time a message arrives.</p></div>
+<div><h3>"Family in trouble" story</h3><p>Scammers pretend to be your child or grandchild on a "new number". Call the person on their old number.</p></div>
+<div><h3>Suspicious link</h3><p>The link doesn't look like a company's real website.</p></div>
+<div><h3>Prize or free gift</h3><p>You can't win something you never entered. The "prize" is there to get your details or a fee.</p></div>
+<div><h3>Wants private information</h3><p>Real companies don't ask for passwords, codes, card or Social Security numbers in a surprise text or call.</p></div>
+<div><h3>Pay first to get something</h3><p>Having to pay a fee to get a prize, refund or job is a classic trick. The reward never comes.</p></div>
+<div><h3>Threatens arrest or legal trouble</h3><p>Real agencies send letters. They don't threaten arrest by phone or text.</p></div>
+<div><h3>Claims your device has a virus</h3><p>Nobody can tell from far away that your computer is infected. Microsoft and Apple don't call about viruses.</p></div>
+<div><h3>Easy money, job or loan offer</h3><p>Big pay for little work isn't real. These offers lead to fees, stolen details or fake investments.</p></div>
+<div><h3>Adult or dating bait</h3><p>A flirty message from a stranger is usually a paid chat line or the start of a romance scam.</p></div>
+<div><h3>Tells you to keep it secret or stay on the line</h3><p>Scammers want you alone, because anyone you tell might spot the trick.</p></div>
+<div><h3>Money, account or package link</h3><p>It wants you to handle money, an account or a package through a site it picked. Open the company's app or type its address yourself.</p></div>
+<div><h3>Says your account has a problem</h3><p>Scammers invent an account problem so you worry and act before checking.</p></div>
+<div><h3>"If this wasn't you" bait</h3><p>It reports something you didn't do so you rush to "cancel" it on the scammer's page.</p></div>
+<div><h3>Package problem</h3><p>Fake delivery problems are one of the most common scam texts, since many people are waiting for something.</p></div>
+<div><h3>Unpaid bill, toll or fine</h3><p>A small overdue amount feels easier to pay than to check. Look it up on the official site instead.</p></div>
+<div><h3>Rushes you</h3><p>Pressure is meant to stop you from thinking or asking someone. Real companies give you time.</p></div>
+<div><h3>Asks you to "verify" yourself</h3><p>If they really were your bank or an agency, they would already have your details.</p></div>
+<div><h3>Surprise refund or money</h3><p>Unexpected money is bait. The next step is usually asking for your bank details.</p></div>
+<div><h3>Pushes you to a number</h3><p>Using the number in the message connects you to the scammer. Look up the real number yourself.</p></div>
+<div><h3>Bulk sales message</h3><p>This reads like mass advertising. It may not be a scam, but don't click unless you signed up.</p></div>
+<div><h3>Asks you to use a link</h3><p>A link in a surprise text can lead to a fake page. This is a weak sign on its own.</p></div>
+<div><h3>Claims to be someone official</h3><p>Anyone can say a famous name, and caller ID can be faked. Hang up and use a number you look up yourself.</p></div>
+<div><h3>Avoids your questions</h3><p>Real callers don't mind being checked. Scammers dodge, or push you to trust them.</p></div></div>
+</section>
+
+<section class="stack" id="tested">
+  <h2>How often it's right</h2>
+  <p>We tested it on public scam messages it had never seen.</p>
+  <table class="scores">
+    <thead><tr><th scope="col">Tested on</th><th scope="col">Scams caught</th><th scope="col">Safe ones flagged by mistake</th></tr></thead>
+    <tbody>
+      <tr><td>218 phishing texts and 2,377 personal texts</td><td>184 of 218 (84%)</td><td>3 of 2,377 (0.1%)</td></tr>
+      <tr><td>546 kinds of newer phishing texts</td><td>470 of 546 (86%)</td><td>Not tested</td></tr>
+      <tr><td>320 practice calls written by AI</td><td>159 of 160 (99%)</td><td>27 of 160 (17%)</td></tr>
+      <tr><td>20 real scam calls from YouTube</td><td>13 of 20 (65%)</td><td>Not tested</td></tr>
+    </tbody>
+  </table>
+  <p>Many newer texts were copies of the same scam, so we counted each kind once. A kind counts as caught if more than half of its messages were. Real calls are its weak spot. We haven't tested it on emails, and real texts from banks and stores may get flagged more often than personal ones.</p>
+  <p class="fine">Data: <a href="https://data.mendeley.com/datasets/f45bkkt8pr/1">SMS Phishing Dataset</a> by Mishra and Soni (CC BY 4.0), <a href="https://github.com/wspr-ncsu/sms-phishing">NC State SMS phishing data</a> (MIT), and <a href="https://huggingface.co/BothBosu">BothBosu's scam call sets</a> (Apache 2.0).</p>
 </section>
 
 <section class="tint split">
   <h2>What it can't do</h2>
   <div class="stack-s">
-    <p>The checker matches common warning words. It doesn't open links or check who really sent a message.</p>
-    <p>A polite scam written just for you can pass with no red flags. A real message can also get flagged, because banks and delivery companies use some of the same words.</p>
+    <p>The checker looks for common scam wording and odd web addresses. It doesn't open links or check who really sent a message.</p>
+    <p>A polite scam written just for you can pass with no warning signs. A real message can also get flagged, because banks and delivery companies use some of the same words.</p>
     <p><b>If you didn't expect it, check it yourself.</b> Use a phone number or website you already trust, not one in the message.</p>
   </div>
 </section>
@@ -109,8 +147,8 @@
   </div>
 </footer>
 
-<script src="/checker.js?v=04250ced"></script>
+<script src="/detector.js?v=cca2343c"></script>
 <script src="/questions.js?v=ab63c474"></script>
-<script src="/app.js?v=a71ac92a"></script>
+<script src="/app.js?v=0c8a2d18"></script>
 </body>
 </html>
