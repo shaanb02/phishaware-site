@@ -45,6 +45,14 @@ test("the research chart has 173 dots per email, with 60 and 20 filled in", () =
   assert.equal((html.match(/<i class="on">/g) || []).length, 80);
 });
 
+test("the homepage scores match the table on the Check a message page", () => {
+  const read = file => fs.readFileSync(path.join(__dirname, file), "utf8");
+  const table = read("src/pages/check-a-message.html").match(/<table[\s\S]*<\/table>/)[0];
+  const scores = [...read("src/parts/scores.html").matchAll(/<b>([\d.]+%)<\/b>/g)].map(m => m[1]);
+  assert.equal(scores.length, 4);
+  for (const score of [...scores, "0.1%", "17%"]) assert.ok(table.includes(`<td>${score}</td>`), score);
+});
+
 test("the homepage shows the training totals and links to the training page", () => {
   const html = page("index.html");
   assert.ok(html.includes('id="totals"'));

@@ -110,10 +110,14 @@ progress::-webkit-progress-bar { background: #dfeae8; }
 progress::-webkit-progress-value { background: var(--teal); }
 progress::-moz-progress-bar { background: var(--teal); }
 .totals { margin-top: clamp(32px, 4vw, 52px); padding: clamp(20px, 3vw, 32px); border-radius: 14px; background: var(--deep); color: #fff; display: grid; gap: 20px; }
+.proofs { background: var(--mint); }
+.proofs .totals:first-child { margin-top: 0; }
+.proofs .totals + .totals { margin-top: 24px; }
+.totals a { color: inherit; }
 .totals h2 { font-size: 1.5rem; }
 .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .boxes p { background: #fff; color: var(--ink); border-radius: 10px; padding: 22px 14px; text-align: center; line-height: 1.35; }
-.boxes p:nth-child(3) b { color: var(--teal); }
+#totals-boxes p:nth-child(3) b { color: var(--teal); }
 .join { margin-top: 24px; font-size: 1.25rem; font-weight: 700; }
 .join a { display: inline-block; padding-block: 8px; }
 .boxes b { display: block; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; white-space: nowrap; }
